@@ -13,6 +13,7 @@ const NAV_ITEMS = [
   { id: "orbit", label: "360° Orbit", href: "#orbit" },
   { id: "showcase", label: "Showcase", href: "#showcase" },
   { id: "zoom", label: "Optics", href: "#zoom" },
+  { id: "os", label: "OS", href: "#os" },
   { id: "configure", label: "Tech Specs", href: "#configure" },
 ];
 

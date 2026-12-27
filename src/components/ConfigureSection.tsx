@@ -2,8 +2,14 @@
 
 import { useState } from "react";
 import { Check } from "lucide-react";
+import { useAetherOS, type FinishId } from "@/store/aetherOSStore";
 
-const FINISHES = [
+const FINISHES: {
+  id: FinishId;
+  name: string;
+  swatch: string;
+  delta: number;
+}[] = [
   {
     id: "titanium",
     name: "Natural Titanium",
@@ -67,7 +73,8 @@ const STORAGES = [
 ];
 
 export function ConfigureSection() {
-  const [finishId, setFinishId] = useState("titanium");
+  const { state: osState, setFinish } = useAetherOS();
+  const finishId = osState.finish;
   const [chipId, setChipId] = useState("s1");
   const [storageId, setStorageId] = useState("512");
   const [reserved, setReserved] = useState(false);
@@ -120,7 +127,7 @@ export function ConfigureSection() {
                     key={finish.id}
                     type="button"
                     onClick={() => {
-                      setFinishId(finish.id);
+                      setFinish(finish.id);
                       setReserved(false);
                     }}
                     className="flex flex-col items-center gap-3.5 bg-transparent border-0 outline-none cursor-pointer"
@@ -247,7 +254,11 @@ export function ConfigureSection() {
             <div className="text-[0.85rem] text-[#86868b]">
               {reserved
                 ? "Batch 01 allocation locked. Estimated dispatch Q2."
-                : "Ships unlocked with braided titanium USB-C cable & 2-year warranty."}
+                : `Synced with Aether OS · Glyph ${
+                    osState.glyph.enabled
+                      ? `${osState.glyph.pattern.toUpperCase()} (${osState.glyph.arcs.filter(Boolean).length}/4 arcs)`
+                      : "OFF"
+                  }`}
             </div>
           </div>
 

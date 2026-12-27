@@ -12,6 +12,7 @@ interface ScrollSequenceSectionProps {
   reverse?: boolean;
   heightClass?: string;
   watermarkText?: string;
+  paused?: boolean;
 }
 
 export function ScrollSequenceSection({
@@ -21,6 +22,7 @@ export function ScrollSequenceSection({
   reverse = false,
   heightClass = "h-[300vh]",
   watermarkText,
+  paused = false,
 }: ScrollSequenceSectionProps) {
   const containerRef = useRef<HTMLElement | null>(null);
   const [progress, setProgress] = useState(0);
@@ -54,6 +56,7 @@ export function ScrollSequenceSection({
         <CanvasScrubber
           segments={segments}
           progressRef={progressRef}
+          paused={paused}
           studioTone={studioTone}
         />
 
