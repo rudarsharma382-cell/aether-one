@@ -1,0 +1,22 @@
+{
+  "showcase": {
+    "count": 192,
+    "fps": 24,
+    "pathPrefix": "/frames/showcase/frame_"
+  },
+  "exploded": {
+    "count": 240,
+    "fps": 24,
+    "pathPrefix": "/frames/exploded/frame_"
+  },
+  "orbit": {
+    "count": 240,
+    "fps": 24,
+    "pathPrefix": "/frames/orbit/frame_"
+  },
+  "lock-handoff": {
+    "count": 96,
+    "fps": 24,
+    "pathPrefix": "/frames/lock-handoff/frame_"
+  }
+}
